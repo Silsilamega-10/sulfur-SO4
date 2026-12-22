@@ -3,16 +3,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Molekul 3D</title>
 <script src="https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js"></script>
-<h3 style="text-align:center">Ion Sulfat (SO₄²⁻)</h3>
+<h3 id="judul" style="text-align:center"></h3>
 <div id="v" style="position:relative;width:100%;height:80vh"></div>
 <script>
+const data = {
+  sulfur: ["sulfur.pdb", "Ion Sulfat (SO₄²⁻)"],
+  hidroksida: ["aluminium hidroksida.pdb", "Aluminium Hidroksida Al(OH)₃"],
+  aluminat: ["tetrahidroksoaluminat.pdb", "Ion Tetrahidroksoaluminat [Al(OH)₄]⁻"],
+  akua: ["heksaaquaaluminium.pdb", "Ion Heksaakuaaluminium [Al(H₂O)₆]³⁺"]
+};
+const [file, judul] = data[new URLSearchParams(location.search).get("m")] || data.sulfur;
+document.getElementById("judul").textContent = judul;
 const v = $3Dmol.createViewer("v", {backgroundColor: "black"});
-fetch("sulfur.pdb")
-  .then(r => r.text())
+fetch(file)
+  .then(r => { if (!r.ok) throw 0; return r.text(); })
   .then(d => {
     v.addModel(d, "pdb");
     v.setStyle({}, {stick: {radius: 0.12}, sphere: {scale: 0.3}});
     v.zoomTo();
     v.render();
-  });
+  })
+  .catch(() => document.getElementById("judul").textContent = "File " + file + " tidak ditemukan");
 </script>
