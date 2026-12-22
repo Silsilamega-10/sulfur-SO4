@@ -18,7 +18,7 @@ const v = $3Dmol.createViewer("v", {backgroundColor: "black"});
 fetch(file)
   .then(r => { if (!r.ok) throw 0; return r.text(); })
   .then(d => {
-    v.addModel(d, "pdb");
+    v.addModel(d, "pdb", {keepH: true});
     v.setStyle({}, {stick: {radius: 0.12}, sphere: {scale: 0.3}});
     v.zoomTo();
     v.render();
