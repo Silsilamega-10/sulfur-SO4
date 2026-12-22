@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molekul 3D</title>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js"></script>
+<h3 style="text-align:center">Ion Sulfat (SO₄²⁻)</h3>
+<div id="v" style="position:relative;width:100%;height:80vh"></div>
+<script>
+const v = $3Dmol.createViewer("v", {backgroundColor: "black"});
+fetch("sulfur.pdb")
+  .then(r => r.text())
+  .then(d => {
+    v.addModel(d, "pdb");
+    v.setStyle({}, {stick: {radius: 0.12}, sphere: {scale: 0.3}});
+    v.zoomTo();
+    v.render();
+  });
+</script>
